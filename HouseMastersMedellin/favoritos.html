@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mis Favoritos - House Masters Medellin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #ffd700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #ffd700;
+            border-radius: 2px;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #667eea;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #667eea;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Properties Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.05);
+        }
+
+        .remove-favorite {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 35px;
+            height: 35px;
+            background: rgba(231, 76, 60, 0.9);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .remove-favorite:hover {
+            background: #e74c3c;
+            transform: scale(1.1);
+        }
+
+        .property-info {
+            padding: 20px;
+        }
+
+        .property-price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .property-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+
+        .property-location {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .property-features {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            color: #667eea;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            color: #4a5568;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .action-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            border-color: #25d366;
+        }
+
+        .whatsapp-btn:hover {
+            background: #22c55e;
+            color: white;
+        }
+
+        /* Comparison Table */
+        .comparison-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table th {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .comparison-table .property-cell {
+            text-align: center;
+            position: relative;
+        }
+
+        .comparison-table .property-cell img {
+            width: 120px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .remove-comparison {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 25px;
+            height: 25px;
+            background: #e53e3e;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #ccc;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: #4a5568;
+        }
+
+        .empty-state p {
+            margin-bottom: 0;
+        }
+
+        .empty-state .browse-btn {
+            margin: 0 auto;
+        }
+
+        .browse-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .browse-btn .btn-icon {
+            font-size: 1.1rem;
+            color: currentColor;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .browse-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .page-title {
+                font-size: 2rem;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .tabs {
+                flex-direction: column;
+                border-bottom: none;
+            }
+
+            .tab {
+                text-align: center;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 14px;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px 8px;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #48bb78;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            z-index: 9999;
+            animation: slideInRight 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* === Selector de moneda con icono de mundo (panel simplificado) === */
+        nav .currency-menu {
+            position: relative;
+        }
+
+        /* Le da estilo al icono del mundo*/
+        nav .currency-menu .currency-toggle {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            padding: 6px;
+        }
+
+        /* Esconde la lista desplegable */
+        nav .currency-menu .currency-panel {
+            position: absolute;
+            right: 0;
+            top: 120%;
+            width: 240px;
+            background: #fff;
+            color: #2d3748;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+            padding: 10px 12px 8px;
+            display: none;
+            z-index: 1000;
+        }
+
+        /* Habilita la lista al darle click al icono del mundo */
+        nav .currency-menu.open .currency-panel,
+        nav .currency-menu .currency-panel.open {
+            display: block;
+        }
+
+        /* Lista de monedas */
+        /* Mas pequeña con barra para slide*/
+        nav .currency-menu .currency-options {
+            list-style: none;
+            margin: 0;
+            padding: 4px 0;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        nav .currency-menu .currency-options li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        nav .currency-menu .currency-options li:hover {
+            background: #F3F4F6;
+        }
+
+        nav .currency-menu .currency-options .label {
+            font-size: 14px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        /* Banderas SVG */
+        nav .currency-menu .currency-options .flag-svg {
+            width: 20px;
+            height: 14px;
+            display: inline-block;
+        }
+
+        nav .currency-menu .currency-options .flag-svg svg {
+            width: 20px;
+            height: 14px;
+            display: block;
+            border-radius: 2px;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+        }
+
+        /* Check de seleccionado */
+        nav .currency-menu .currency-options li i {
+            margin-left: auto;
+            color: #4F46E5;
+            display: none;
+            font-size: 14px;
+        }
+
+        nav .currency-menu .currency-options li.active i {
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background: radial-gradient(1200px 600px at 20% 20%, rgba(255, 255, 255, 0.06), transparent 60%), linear-gradient(135deg, #2a1b5f 0%, #1c1347 60%, #1a153f 100%);
+            color: rgba(255, 255, 255, .9);
+            padding: 20px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #c9c2ff;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, .75);
+            text-decoration: none;
+            margin-bottom: 10px;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, .15);
+            padding-top: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, .65);
+        }
+
+        /* Ocultar en móviles / tablets  comparar propiedades*/
+        @media (max-width: 1024px) {
+            .desktop-only {
+                display: none !important;
+            }
+
+            /* Por si alguien llegó a esa pestaña antes de reducir la pantalla */
+            #comparison {
+                display: none !important;
+            }
+        }
+    </style>
+
+    <script src="properties.js" defer></script>
+    <script src="currency.js" defer></script>
+
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#home" class="logo">
+                <i class="fas fa-home"></i>
+                House Masters Medellin
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Inicio</a></li>
+                <li><a href="catalogo.html">Propiedades</a></li>
+                <li><a href="index.html#nosotros">Nosotros</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="#" class="active">Favoritos</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header fade-in">
+            <h1 class="page-title">
+                <i class="fas fa-heart"></i>
+                Mis Favoritos
+            </h1>
+            <p class="page-subtitle">Gestiona tus propiedades favoritas</p>
+        </div>
+
+        <div class="tabs-container fade-in">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('favorites')">
+                    <i class="fas fa-heart"></i> Propiedades Favoritas
+                </button>
+                <button class="tab desktop-only" onclick="switchTab('comparison')">
+                    <i class="fas fa-balance-scale"></i> Comparar Propiedades
+                </button>
+            </div>
+
+            <!-- Favoritos -->
+            <div id="favorites" class="tab-content active">
+                <div id="favoritesGrid" class="properties-grid"></div>
+            </div>
+
+            <!-- Comparación -->
+            <div id="comparison" class="tab-content">
+                <div id="comparisonContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-bottom">
+                    <p>&copy; 2024 House Masters Medellin. Todos los derechos reservados. </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================
+        // Favoritos / Comparación
+        // Requiere: properties.js, currency.js
+        // =========================================
+
+        // Estado
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]').map(String);
+        let comparison = JSON.parse(localStorage.getItem('propertyComparison') || '[]').map(String);
+
+
+        // Datos
+        function getPropertiesData() {
+            return Array.isArray(window.PROPERTIES_DATA) ? window.PROPERTIES_DATA : [];
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!getPropertiesData().length) {
+                setTimeout(() => { loadFavorites(); loadComparison(); initNavigation(); }, 80);
+            } else {
+                loadFavorites();
+                loadComparison();
+                initNavigation();
+            }
+        });
+
+        // Tabs
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            if (tabName === 'favorites') loadFavorites();
+            if (tabName === 'comparison') loadComparison();
+        }
+
+        // ======================
+        //   FAVORITOS
+        // ======================
+        function loadFavorites() {
+            const container = document.getElementById('favoritesGrid');
+            const properties = getPropertiesData();
+            const favoriteProperties = properties.filter(p => favorites.includes(String(String(p.id))));
+
+            if (favoriteProperties.length === 0) {
+                container.innerHTML = `
+              <div class="empty-state" style="grid-column:1 / -1;">
+                <i class="fas fa-heart-broken"></i>
+                <h3>No tienes favoritos aún</h3>
+                <p>Explora nuestro catálogo y marca las propiedades que más te gusten</p>
+                <a href="catalogo.html" class="browse-btn">
+                  <i class="fas fa-magnifying-glass btn-icon" aria-hidden="true"></i>
+                  Explorar propiedades
+                </a>
+              </div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            favoriteProperties.forEach(property => container.appendChild(createFavoriteCard(property)));
+        }
+
+        function createFavoriteCard(property) {
+            const card = document.createElement('div');
+            card.className = 'property-card fade-in';
+            card.innerHTML = `
+            <div class="property-image">
+              <img src="${property.image}" alt="${property.title}">
+              <button class="remove-favorite" onclick="removeFavorite(\'${property.id}\')" title="Quitar de favoritos">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <div class="property-info">
+                <div class="property-price"
+                    data-price="${property.price}"
+                    data-transaction="${property.transaction}">
+                ${formatPrice(property.price, property.transaction)}
+                </div>
+              <div class="property-title">${property.title}</div>
+              <div class="property-location">
+                <i class="fas fa-map-marker-alt"></i> ${property.location}
+              </div>
+              <div class="property-features">
+                ${property.bedrooms > 0 ? `<div class="feature"><i class="fas fa-bed feature-icon"></i>${property.bedrooms} hab</div>` : ''}
+                <div class="feature"><i class="fas fa-bath feature-icon"></i>${property.bathrooms} baños</div>
+                <div class="feature"><i class="fas fa-ruler-combined feature-icon"></i>${property.area} m²</div>
+              </div>
+              <div class="property-actions">
+                <a href="propiedad.html?id=${property.id}" class="action-btn">
+                  <i class="fas fa-eye"></i> Ver
+                </a>
+                <button class="action-btn desktop-only" onclick="addToComparison('${property.id}')" >
+                  <i class="fas fa-balance-scale"></i> Comparar
+                </button>
+                <button class="action-btn whatsapp-btn" onclick="contactWhatsApp('${property.id}')" >
+                  <i class="fab fa-whatsapp"></i> WhatsApp
+                </button>
+              </div>
+            </div>
+          `;
+            // Click en tarjeta = navegar (excepto botones)
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('button') && !e.target.closest('a')) {
+                    window.location.href = `propiedad.html?id=${property.id}`;
+                }
+            });
+            return card;
+        }
+
+        function removeFavorite(propertyId) {
+            propertyId = String(propertyId);
+            propertyId = String(propertyId);
+            favorites = favorites.filter(id => id !== propertyId);
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            loadFavorites();
+            showNotification('Propiedad eliminada de favoritos');
+        }
+
+        // ======================
+        //   COMPARACIÓN
+        // ======================
+        function loadComparison() {
+            const container = document.getElementById('comparisonContainer');
+            const properties = getPropertiesData();
+
+            // Re-sync por si se modificó en otra vista/acción:
+            comparison = JSON.parse(localStorage.getItem('propertyComparison') || '[]').map(String);
+
+            const cmp = properties.filter(p => comparison.includes(String(String(p.id))));
+
+            if (cmp.length === 0) {
+                container.innerHTML = `
+              <div class="empty-state">
+                <i class="fas fa-balance-scale"></i>
+                <h3>No hay propiedades en comparación</h3>
+                <p>Agrega hasta 3 propiedades para compararlas lado a lado</p>
+                <a href="catalogo.html" class="browse-btn">
+                  <i class="fas fa-magnifying-glass btn-icon" aria-hidden="true"></i>
+                  Explorar propiedades
+                </a>
+              </div>`;
+                return;
+            }
+
+            let tableHTML = `
+            <h3 style="margin-bottom:20px; color:#2d3748;">
+              <i class="fas fa-balance-scale"></i> Comparar Propiedades
+            </h3>
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Características</th>
+          `;
+            cmp.forEach(p => {
+                tableHTML += `
+              <th class="property-cell">
+                <button class="remove-comparison" onclick="removeFromComparison(\'${p.id}\')" title="Quitar de comparación">
+                  <i class="fas fa-times"></i>
+                </button>
+                <img src="${p.image}" alt="${p.title}">
+                <div style="font-size:14px; font-weight:600;">${p.title}</div>
+              </th>`;
+            });
+            tableHTML += `
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Precio</strong></td>
+          `;
+            cmp.forEach(p => {
+                tableHTML += `
+              <td class="property-cell" style="color:#667eea; font-weight:600;">
+                ${formatPrice(p.price, p.transaction)}
+              </td>`;
+            });
+
+            const compareFields = [
+                { key: 'location', label: 'Ubicación', icon: 'map-marker-alt' },
+                { key: 'area', label: 'Área (m²)', icon: 'ruler-combined', suffix: ' m²' },
+                { key: 'bedrooms', label: 'Habitaciones', icon: 'bed' },
+                { key: 'bathrooms', label: 'Baños', icon: 'bath' },
+                { key: 'parking', label: 'Parqueaderos', icon: 'car' },
+                { key: 'stratum', label: 'Estrato', icon: 'layer-group' },
+                { key: 'year', label: 'Año', icon: 'calendar-alt' },
+                { key: 'admin', label: 'Administración', icon: 'dollar-sign', prefix: '', format: 'currency' }
+            ];
+
+            compareFields.forEach(field => {
+                tableHTML += `
+              </tr>
+              <tr>
+                <td><strong><i class="fas fa-${field.icon}"></i> ${field.label}</strong></td>
+            `;
+                cmp.forEach(p => {
+                    let value = p[field.key];
+                    if (field.format === 'currency' && typeof value === 'number') {
+                        value = Currency.format(value); // <<<< integración de moneda
+                    }
+                    tableHTML += `<td class="property-cell">${(value ?? 'N/A')}${field.suffix || ''}</td>`;
+                });
+            });
+
+            tableHTML += `
+              </tr>
+              <tr>
+                <td><strong>Acciones</strong></td>
+          `;
+            cmp.forEach(p => {
+                tableHTML += `
+              <td class="property-cell">
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <a href="propiedad.html?id=${p.id}" class="action-btn" style="font-size:12px;">
+                    <i class="fas fa-eye"></i> Ver Detalles
+                  </a>
+                    <button class="action-btn whatsapp-btn" onclick="contactWhatsApp('${p.id}')" style="font-size:12px;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                    </button>
+                </div>
+              </td>`;
+            });
+
+            tableHTML += `
+              </tr>
+            </tbody>
+          </table>`;
+            container.innerHTML = tableHTML;
+        }
+
+        function addToComparison(propertyId) {
+            propertyId = String(propertyId);
+            if (comparison.length >= 3) return showNotification('Máximo 3 propiedades en comparación', 'error');
+
+            if (!comparison.includes(propertyId)) {
+                comparison.push(propertyId);
+                localStorage.setItem('propertyComparison', JSON.stringify(comparison));
+                showNotification('Propiedad agregada a comparación');
+
+                // REFRESCOS:
+                showQuickStats();
+                if (document.getElementById('comparison').classList.contains('active')) {
+                    loadComparison();
+                }
+            } else {
+                showNotification('La propiedad ya está en comparación', 'error');
+            }
+        }
+
+        function removeFromComparison(propertyId) {
+            propertyId = String(propertyId);
+            propertyId = String(propertyId);
+            comparison = comparison.filter(id => id !== propertyId);
+            localStorage.setItem('propertyComparison', JSON.stringify(comparison));
+            loadComparison();
+            showNotification('Propiedad eliminada de la comparación');
+        }
+
+        function contactWhatsApp(propertyId) {
+            propertyId = String(propertyId);
+            const p = getPropertiesData().find(x => String(x.id) === String(propertyId));
+            if (!p) return;
+            const message = `Hola, estoy interesado en la propiedad: ${p.title} - ${p.location}`;
+            const url = `https://wa.me/573001234567?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // ======================
+        //   UTILIDADES
+        // ======================
+        function showNotification(message, type = 'success') {
+            const n = document.createElement('div');
+            n.className = 'notification';
+            n.textContent = message;
+            if (type === 'error') n.style.background = '#e53e3e';
+            document.body.appendChild(n);
+            setTimeout(() => {
+                n.style.animation = 'slideInRight 0.3s ease reverse';
+                setTimeout(() => n.remove(), 300);
+            }, 3000);
+        }
+
+        // Limpiar todo (favoritos y comparación)
+        function clearAllData() {
+            if (!confirm('¿Eliminar todos tus datos guardados?')) return;
+            localStorage.removeItem('favorites');
+            localStorage.removeItem('propertyComparison');
+            favorites = [];
+            comparison = [];
+            loadFavorites();
+            loadComparison();
+            showQuickStats();
+            showNotification('Todos los datos han sido eliminados');
+        }
+
+        // Botones extra (exportar / limpiar)
+        function addUtilityButtons() {
+            const box = document.createElement('div');
+            box.style.cssText = 'margin-top:20px; display:flex; gap:15px; justify-content:center; flex-wrap:wrap;';
+            box.innerHTML = `
+            <button class="browse-btn" onclick="exportFavorites()" style="font-size:14px; padding:8px 16px;">
+              <i class="fas fa-download btn-icon"></i> Exportar Favoritos
+            </button>
+            <button class="browse-btn" onclick="clearAllData()" style="background:#e53e3e; font-size:14px; padding:8px 16px;">
+              <i class="fas fa-trash btn-icon"></i> Limpiar Todo
+            </button>
+          `;
+            const header = document.querySelector('.page-header');
+            if (header) header.appendChild(box);
+        }
+
+        // Stats rápidas (en el subtítulo)
+        function showQuickStats() {
+            const favCount = favorites.length;
+            const compCount = comparison.length;
+            const subtitle = document.querySelector('.page-subtitle');
+            if (subtitle) {
+                subtitle.innerHTML = `
+              Tienes <strong>${favCount}</strong> favorito${favCount !== 1 ? 's' : ''} y
+              <strong>${compCount}</strong> en comparación
+            `;
+            }
+        }
+
+        // Exportar favoritos a CSV
+        function exportFavorites() {
+            const props = getPropertiesData().filter(p => favorites.includes(String(String(p.id))));
+            if (!props.length) return showNotification('No tienes propiedades favoritas para exportar', 'error');
+            const csv = [
+                ['Título', 'Ubicación', 'Precio (COP)', 'Tipo', 'Transacción', 'Habitaciones', 'Baños', 'Área (m²)', 'Estrato'].join(','),
+                ...props.map(p => [
+                    `"${p.title}"`, `"${p.location}"`, p.price, p.type, p.transaction, p.bedrooms, p.bathrooms, p.area, p.stratum
+                ].join(','))
+            ].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'mis_favoritos_inmobiliaria_oam.csv';
+            document.body.appendChild(a); a.click(); a.remove();
+            showNotification('Favoritos exportados exitosamente');
+        }
+
+        // Carga utilitarios y sincroniza stats si cambian favoritos/comparación
+        window.addEventListener('load', function () {
+            addUtilityButtons();
+            showQuickStats();
+
+            const origSet = localStorage.setItem;
+            localStorage.setItem = function (k, v) {
+                origSet.call(this, k, v);
+                if (['favorites', 'propertyComparison'].includes(k)) setTimeout(showQuickStats, 100);
+            };
+        });
+
+        function initNavigation() {
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            navToggle.addEventListener('click', () => {
+                navToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Cierra el menú al pulsar un enlace
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+
+        document.addEventListener('currencychange', () => {
+            // re-renderiza para que todo (incluyendo campos currency de comparación) se actualice
+            if (document.getElementById('favorites')) loadFavorites();
+            if (document.getElementById('comparison')) loadComparison();
+        });
+    </script>
+
+</body>
+
+</html>
