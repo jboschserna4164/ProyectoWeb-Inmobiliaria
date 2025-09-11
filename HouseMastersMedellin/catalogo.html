@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Propiedades - House Masters Medellin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Mantienes todos tus estilos CSS tal como están -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8fafc;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #ffd700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #ffd700;
+            border-radius: 2px;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Filters Section */
+        .filters-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease 0.1s both;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .filters-title {
+            font-size: 1.3rem;
+            color: #2d3748;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-filters {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: none;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .filter-label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .filter-input {
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .filter-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .price-range {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        /* View Toggle */
+        .view-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease 0.2s both;
+        }
+
+        .results-info {
+            color: #666;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .view-toggle {
+            display: flex;
+            background: #f7fafc;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .view-btn {
+            padding: 10px 15px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .sort-select {
+            padding: 10px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            background: white;
+        }
+
+        /* Properties Grid */
+        .properties-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            animation: fadeIn 0.6s ease 0.3s both;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .property-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .property-card:hover .property-image img {
+            transform: scale(1.05);
+        }
+
+        .property-status {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+        }
+
+        .status-available {
+            background: #48bb78;
+        }
+
+        .status-sold {
+            background: #e53e3e;
+        }
+
+        .property-favorite {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .property-favorite:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .property-favorite i {
+            color: #9ca3af;
+            transition: color .15s ease;
+        }
+
+        .property-favorite.is-fav i {
+            color: #ef4444;
+        }
+
+        .property-info {
+            padding: 25px;
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .property-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .property-location {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .property-features {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .feature-icon {
+            color: #667eea;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            border-color: #25d366;
+        }
+
+        .whatsapp-btn:hover {
+            background: #22c55e;
+        }
+
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .page-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .page-btn:hover,
+        .page-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .stagger-animation {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.6s ease forwards;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #48bb78;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            z-index: 9999;
+            animation: slideInRight 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .filters-grid .filter-group.wide {
+            grid-column: span 2;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .filters-grid .filter-group.wide {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-toggle.active span:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+
+            .nav-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-toggle.active span:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .filters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .toggle-filters {
+                display: block;
+            }
+
+            .filters-grid {
+                display: none;
+            }
+
+            .filters-grid.show {
+                display: grid;
+                animation: slideDown 0.3s ease;
+            }
+
+            .view-controls {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .property-features {
+                justify-content: space-between;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+
+            to {
+                opacity: 1;
+                max-height: 500px;
+            }
+        }
+
+        /* === Selector de moneda con icono de mundo (panel simplificado) === */
+        nav .currency-menu {
+            position: relative;
+        }
+
+        /* Le da estilo al icono del mundo*/
+        nav .currency-menu .currency-toggle {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            padding: 6px;
+        }
+
+        /* Esconde la lista desplegable */
+        nav .currency-menu .currency-panel {
+            position: absolute;
+            right: 0;
+            top: 120%;
+            width: 240px;
+            background: #fff;
+            color: #2d3748;
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+            padding: 10px 12px 8px;
+            display: none;
+            z-index: 1000;
+        }
+
+        /* Habilita la lista al darle click al icono del mundo */
+        nav .currency-menu.open .currency-panel,
+        nav .currency-menu .currency-panel.open {
+            display: block;
+        }
+
+        /* Lista de monedas */
+        /* Mas pequeña con barra para slide*/
+        nav .currency-menu .currency-options {
+            list-style: none;
+            margin: 0;
+            padding: 4px 0;
+            max-height: 210px;
+            overflow-y: auto;
+        }
+
+        nav .currency-menu .currency-options li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        nav .currency-menu .currency-options li:hover {
+            background: #F3F4F6;
+        }
+
+        nav .currency-menu .currency-options .label {
+            font-size: 14px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        /* Banderas SVG */
+        nav .currency-menu .currency-options .flag-svg {
+            width: 20px;
+            height: 14px;
+            display: inline-block;
+        }
+
+        nav .currency-menu .currency-options .flag-svg svg {
+            width: 20px;
+            height: 14px;
+            display: block;
+            border-radius: 2px;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08);
+        }
+
+        /* Check de seleccionado */
+        nav .currency-menu .currency-options li i {
+            margin-left: auto;
+            color: #4F46E5;
+            display: none;
+            font-size: 14px;
+        }
+
+        nav .currency-menu .currency-options li.active i {
+            display: inline-block;
+        }
+    </style>
+    <script src="properties.js" defer></script>
+    <script src="currency.js" defer></script>
+
+</head>
+
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#home" class="logo">
+                <i class="fas fa-home"></i>
+                House Masters Medellin
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">Inicio</a></li>
+                <li><a href="#" class="active">Propiedades</a></li>
+                <li><a href="index.html#nosotros">Nosotros</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+                <li><a href="favoritos.html">Favoritos</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Catálogo de Propiedades</h1>
+            <p class="page-subtitle">Encuentra tu hogar ideal en las mejores ubicaciones de Medellín</p>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filters-container">
+            <div class="filters-header">
+                <h2 class="filters-title">
+                    <i class="fas fa-filter"></i>
+                    Filtros de Búsqueda
+                </h2>
+                <button class="toggle-filters" onclick="toggleFilters()">
+                    <i class="fas fa-sliders-h"></i> Filtros
+                </button>
+            </div>
+
+            <div class="filters-grid" id="filtersGrid">
+                <div class="filter-group">
+                    <label class="filter-label">Transacción</label>
+                    <select class="filter-input" id="transactionType">
+                        <option value="">Todos</option>
+                        <option value="venta">Venta</option>
+                        <option value="arriendo">Arriendo</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Tipo de Inmueble</label>
+                    <select class="filter-input" id="propertyType">
+                        <option value="">Todos</option>
+                        <option value="apartamento">Apartamento</option>
+                        <option value="casa">Casa</option>
+                        <option value="local">Local</option>
+                        <option value="finca">Finca</option>
+                        <option value="bodega">Bodega</option>
+                        <option value="lote">Lote</option>
+                        <option value="apartaestudio">Apartaestudio</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Ubicación</label>
+                    <select class="filter-input" id="location">
+                        <option value="">Todas las zonas</option>
+                        <option value="el poblado">El Poblado</option>
+                        <option value="envigado">Envigado</option>
+                        <option value="belén">Belén</option>
+                        <option value="itagüí">Itagüí</option>
+                        <option value="laureles">Laureles</option>
+                        <option value="sabaneta">Sabaneta</option>
+                        <option value="bello">Bello</option>
+                        <option value="rionegro">Rionegro</option>
+                        <option value="el retiro">El Retiro</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Habitaciones</label>
+                    <select class="filter-input" id="bedrooms">
+                        <option value="">Cualquiera</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4+</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Baños</label>
+                    <select class="filter-input" id="bathrooms">
+                        <option value="">Cualquiera</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3+</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label class="filter-label">Estrato</label>
+                    <select class="filter-input" id="stratum">
+                        <option value="">Cualquiera</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                    </select>
+                </div>
+
+                <div class="filter-group wide">
+                    <label class="filter-label" data-price-label>Rango de Precio (COP)</label>
+                    <div class="price-range">
+                        <input type="number" class="filter-input" id="minPrice" placeholder="Mínimo">
+                        <input type="number" class="filter-input" id="maxPrice" placeholder="Máximo">
+                    </div>
+                </div>
+
+                <div class="filter-group wide">
+                    <label class="filter-label">Área (m²)</label>
+                    <div class="price-range">
+                        <input type="number" class="filter-input" id="minArea" placeholder="Mínimo">
+                        <input type="number" class="filter-input" id="maxArea" placeholder="Máximo">
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-buttons">
+                <button class="btn btn-secondary" onclick="clearFilters()">
+                    <i class="fas fa-times"></i> Limpiar
+                </button>
+                <button class="btn btn-primary" onclick="applyFilters()">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </div>
+        </div>
+
+        <!-- Controles de Vista -->
+        <div class="view-controls">
+            <div class="results-info">
+                <span id="resultsCount">0</span> propiedades encontradas
+            </div>
+
+            <div class="view-options">
+                <div class="view-toggle">
+                    <button class="view-btn active" id="gridViewBtn" onclick="toggleView('grid')">
+                        <i class="fas fa-th-large"></i>
+                    </button>
+                </div>
+
+                <select class="sort-select" id="sortBy" onchange="sortProperties()">
+                    <option value="recent">Más recientes</option>
+                    <option value="price-low">Precio: menor a mayor</option>
+                    <option value="price-high">Precio: mayor a menor</option>
+                    <option value="area">Área</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="properties-content">
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Grid de Propiedades -->
+            <div class="properties-grid" id="propertiesGrid">
+                <!-- Las propiedades se generarán dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Paginación -->
+        <div class="pagination" id="pagination">
+            <!-- La paginación se generará dinámicamente -->
+        </div>
+    </div>
+
+    <script>
+        // Get properties data from the global object or local storage
+        let propertiesData = [];
+
+        let filteredProperties = []; let currentView = 'grid';
+        let currentPage = 1;
+        const itemsPerPage = 6;
+
+
+        // Favorites
+        let favorites = JSON.parse(localStorage.getItem('favorites') || '[]').map(String);
+
+        // === Normalization & alias helpers (hardened filters) ===
+        const KNOWN_LOCATIONS = [
+            'el poblado', 'envigado', 'belen', 'itagui', 'laureles', 'sabaneta', 'bello', 'rionegro', 'el retiro'
+        ];
+        const TYPE_EQUIV = {
+            'local comercial': 'local',
+            'aparta estudio': 'apartaestudio',
+            'aparta-estudio': 'apartaestudio',
+            'apartaestudio': 'apartaestudio',
+            'apto': 'apartamento',
+            'finca': 'finca',
+            'finca campestre': 'finca',
+            'campestre': 'finca',
+            'hacienda': 'finca'
+        };
+        function norm(s) {
+            return (s ?? '').toString()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // remove accents
+                .toLowerCase().trim();
+        }
+        function canonType(s) {
+            const t = norm(s);
+            return TYPE_EQUIV[t] || t;
+        }
+        function canonLocationValue(s) {
+            return norm(s);
+        }
+        function propertyHasLocation(property, filterLoc) {
+            if (!filterLoc) return true;
+            const pLoc = norm(property.location || '');
+            if (pLoc.includes(filterLoc)) return true;
+            const parts = pLoc.replace(/[.,]/g, ' ').split(/\s+/).filter(Boolean);
+            const tokens = parts.slice();
+            for (let i = 0; i < parts.length - 1; i++) tokens.push(parts[i] + ' ' + parts[i + 1]);
+            return tokens.includes(filterLoc);
+        }
+
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ensure properties.js (defer) already set PROPERTIES_DATA
+            propertiesData = Array.isArray(window.PROPERTIES_DATA) ? window.PROPERTIES_DATA : [];
+            filteredProperties = propertiesData.filter(p => p.status === 'available');
+            applyQueryParams();
+            renderProperties();
+            renderPagination();
+            initAnimations();
+            initFilterListeners();
+        });
+
+        function applyQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            if (!params || [...params.keys()].length === 0) return;
+
+            const type = params.get('type') || '';
+            const transaction = params.get('transaction') || '';
+            const location = (params.get('location') || '').toLowerCase();
+            const budget = params.get('budget') || '';
+
+            const typeEl = document.getElementById('propertyType');
+            const transEl = document.getElementById('transactionType');
+            const locEl = document.getElementById('location');
+            const maxPriceEl = document.getElementById('maxPrice');
+
+            if (typeEl && type) typeEl.value = type;
+            if (transEl && transaction) transEl.value = transaction;
+            if (locEl && location) locEl.value = location;
+            if (maxPriceEl && budget) {
+                // Parse budget range
+                if (budget.includes('-')) {
+                    const [min, max] = budget.split('-');
+                    if (max && max !== '99999999999') {
+                        maxPriceEl.value = max;
+                    }
+                    if (min && min !== '0') {
+                        document.getElementById('minPrice').value = min;
+                    }
+                }
+            }
+
+            // Apply filters with these params
+            setTimeout(applyFilters, 100);
+        }
+
+        function renderProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageProperties = filteredProperties.slice(start, end);
+
+            grid.innerHTML = '';
+
+            if (pageProperties.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                        <i class="fas fa-home" style="font-size: 4rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h3>No se encontraron propiedades</h3>
+                        <p>Intenta ajustar los filtros de búsqueda</p>
+                    </div>
+                `;
+            } else {
+                pageProperties.forEach((property, index) => {
+                    const card = createPropertyCard(property);
+                    card.style.animationDelay = `${index * 0.1}s`;
+                    grid.appendChild(card);
+                });
+            }
+
+            document.getElementById('resultsCount').textContent = filteredProperties.length;
+        }
+
+        function createPropertyCard(property) {
+            const card = document.createElement('div');
+            card.className = 'property-card stagger-animation';
+
+            const isAvailable = property.status === 'available';
+            const statusClass = isAvailable ? 'status-available' : 'status-sold';
+            const statusText = property.transaction === 'arriendo' ? 'Renta' : 'Venta';
+
+            card.innerHTML = `
+                <div class="property-image">
+                    <img src="${property.image}" alt="${property.title}">
+                    <div class="property-status ${statusClass}">
+                        ${statusText}
+                    </div>
+                    <button
+                    class="property-favorite ${favorites.includes(String(property.id)) ? 'is-fav' : ''}"
+                    type="button"
+                    data-id="${property.id}"
+                    onclick="toggleFavorite(event, '${property.id}')"
+                    aria-pressed="${favorites.includes(String(property.id))}">
+                    <i class="${favorites.includes(String(property.id)) ? 'fas' : 'far'} fa-heart"></i>
+                    </button>
+                </div>
+                <div class="property-info">
+                    
+                    <div class="property-price"
+                        data-price="${property.price}"
+                        data-transaction="${property.transaction}">
+                    ${formatPrice(property.price, property.transaction)}
+                    </div>
+
+                    <div class="property-title">${property.title}</div>
+                    <div class="property-location">
+                        <i class="fas fa-map-marker-alt"></i>
+                        ${property.location}
+                    </div>
+                    <div class="property-features">
+                        ${property.bedrooms > 0 ? `
+                        <div class="feature">
+                            <i class="fas fa-bed feature-icon"></i>
+                            ${property.bedrooms} hab
+                        </div>` : ''}
+                        <div class="feature">
+                            <i class="fas fa-bath feature-icon"></i>
+                            ${property.bathrooms} baños
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-ruler-combined feature-icon"></i>
+                            ${property.area} m²
+                        </div>
+                        ${property.parking > 0 ? `
+                        <div class="feature">
+                            <i class="fas fa-car feature-icon"></i>
+                            ${property.parking} parq
+                        </div>` : ''}
+                    </div>
+                    <div class="property-actions">
+                        <button class="action-btn" onclick="viewProperty('${property.id}')">
+                            <i class="fas fa-eye"></i>
+                            Ver Detalles
+                        </button>
+                        <button class="action-btn whatsapp-btn" onclick="contactWhatsApp('${property.id}')">
+                            <i class="fab fa-whatsapp"></i>
+                            WhatsApp
+                        </button>
+                        <button class="action-btn" onclick="shareProperty('${property.id}')">
+                            <i class="fas fa-share"></i>
+                            Compartir
+                        </button>
+                    </div>
+</div>
+                </div>
+            `;
+
+            card.addEventListener('click', (e) => {
+                if (!e.target.closest('button')) {
+                    viewProperty(property.id);
+                }
+            });
+
+            return card;
+        }
+
+        function renderPagination() {
+            const pagination = document.getElementById('pagination');
+            const totalPages = Math.ceil(filteredProperties.length / itemsPerPage);
+
+            pagination.innerHTML = '';
+
+            if (totalPages <= 1) return;
+
+            // Previous button
+            const prevBtn = document.createElement('button');
+            prevBtn.className = 'page-btn';
+            prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => changePage(currentPage - 1);
+            pagination.appendChild(prevBtn);
+
+            // Page numbers
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                    const pageBtn = document.createElement('button');
+                    pageBtn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+                    pageBtn.textContent = i;
+                    pageBtn.onclick = () => changePage(i);
+                    pagination.appendChild(pageBtn);
+                } else if (i === currentPage - 2 || i === currentPage + 2) {
+                    const dots = document.createElement('span');
+                    dots.textContent = '...';
+                    dots.style.padding = '0 10px';
+                    pagination.appendChild(dots);
+                }
+            }
+
+            // Next button
+            const nextBtn = document.createElement('button');
+            nextBtn.className = 'page-btn';
+            nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => changePage(currentPage + 1);
+            pagination.appendChild(nextBtn);
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderProperties();
+            renderPagination();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Filter functions
+        function applyFilters() {
+            showLoading();
+
+            setTimeout(() => {
+                const rawType = document.getElementById('propertyType').value;
+                const rawTransaction = document.getElementById('transactionType').value;
+                const rawLocation = document.getElementById('location').value;
+                const rawBedrooms = document.getElementById('bedrooms').value;
+                const rawBathrooms = document.getElementById('bathrooms').value;
+                const rawStratum = document.getElementById('stratum').value;
+
+                const filters = {
+                    type: canonType(rawType),
+                    transaction: norm(rawTransaction),
+                    location: canonLocationValue(rawLocation),
+                    bedrooms: rawBedrooms,
+                    bathrooms: rawBathrooms,
+                    stratum: rawStratum,
+                    minPrice: (window.Currency && Currency.toCOP) ? Currency.toCOP(parseFloat(document.getElementById('minPrice').value) || 0) : (parseFloat(document.getElementById('minPrice').value) || 0),
+                    maxPrice: (window.Currency && Currency.toCOP) ? Currency.toCOP((document.getElementById('maxPrice').value ? parseFloat(document.getElementById('maxPrice').value) : Infinity)) : ((document.getElementById('maxPrice').value ? parseFloat(document.getElementById('maxPrice').value) : Infinity)),
+                    minArea: parseInt(document.getElementById('minArea').value) || 0,
+                    maxArea: parseInt(document.getElementById('maxArea').value) || Infinity
+                };
+
+                filteredProperties = propertiesData.filter(property => {
+                    const pStatus = norm(property.status);
+                    const pType = canonType(property.type);
+                    const pTrans = norm(property.transaction);
+                    const pStratum = (property.stratum ?? '').toString();
+                    const pBedrooms = Number(property.bedrooms || 0);
+                    const pBathrooms = Number(property.bathrooms || 0);
+                    const pPrice = Number(property.price || 0);
+                    const pArea = Number(property.area || 0);
+
+                    return (
+                        pStatus === 'available' &&
+                        (!filters.type || pType === filters.type) &&
+                        (!filters.transaction || pTrans === filters.transaction) &&
+                        propertyHasLocation(property, filters.location) &&
+                        (!filters.bedrooms || pBedrooms === Number(filters.bedrooms) || (filters.bedrooms === '4' && pBedrooms >= 4)) &&
+                        (!filters.bathrooms || pBathrooms === Number(filters.bathrooms) || (filters.bathrooms === '3' && pBathrooms >= 3)) &&
+                        (!filters.stratum || pStratum === filters.stratum) &&
+                        (pPrice >= filters.minPrice && pPrice <= filters.maxPrice) &&
+                        (pArea >= filters.minArea && pArea <= filters.maxArea)
+                    );
+                });
+
+                currentPage = 1;
+                hideLoading();
+                renderProperties();
+                renderPagination();
+
+                showNotification(`${filteredProperties.length} propiedades encontradas`);
+            }, 800);
+        }
+
+        function clearFilters() {
+            document.getElementById('propertyType').value = '';
+            document.getElementById('transactionType').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('bedrooms').value = '';
+            document.getElementById('bathrooms').value = '';
+            document.getElementById('stratum').value = '';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('minArea').value = '';
+            document.getElementById('maxArea').value = '';
+
+            filteredProperties = propertiesData.filter(p => p.status === 'available');
+            currentPage = 1;
+            renderProperties();
+            renderPagination();
+
+            showNotification('Filtros limpiados');
+        }
+
+        function sortProperties() {
+            const sortBy = document.getElementById('sortBy').value;
+
+            filteredProperties.sort((a, b) => {
+                switch (sortBy) {
+                    case 'price-low':
+                        return a.price - b.price;
+                    case 'price-high':
+                        return b.price - a.price;
+                    case 'area':
+                        return b.area - a.area;
+                    case 'recent':
+                    default:
+                        return b.year - a.year;
+                }
+            });
+
+            currentPage = 1;
+            renderProperties();
+            renderPagination();
+        }
+
+        // View functions
+        function toggleView(view) {
+            currentView = view;
+
+            const gridBtn = document.getElementById('gridViewBtn');
+            const mapBtn = document.getElementById('mapViewBtn');
+            const propertiesGrid = document.getElementById('propertiesGrid');
+            const mapContainer = document.getElementById('mapContainer');
+            const pagination = document.getElementById('pagination');
+
+            if (view === 'grid') {
+                gridBtn.classList.add('active');
+                mapBtn.classList.remove('active');
+                propertiesGrid.style.display = 'grid';
+                mapContainer.classList.remove('active');
+                pagination.style.display = 'flex';
+            } else {
+                mapBtn.classList.add('active');
+                gridBtn.classList.remove('active');
+                propertiesGrid.style.display = 'none';
+                mapContainer.classList.add('active');
+                pagination.style.display = 'none';
+            }
+        }
+
+        function toggleFilters() {
+            const filtersGrid = document.getElementById('filtersGrid');
+            filtersGrid.classList.toggle('show');
+        }
+
+        // Interaction functions
+        function toggleFavorite(ev, propertyId) {
+            if (arguments.length > 1 && typeof propertyId !== "undefined") propertyId = String(propertyId);
+            propertyId = String(propertyId);
+            if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+
+            let added;
+            const idx = favorites.indexOf(String(String(propertyId)));
+            if (idx >= 0) {
+                favorites.splice(idx, 1);
+                added = false;
+                showNotification('Eliminado de favoritos');
+            } else {
+                favorites.push(String(String(propertyId)));
+                added = true;
+                showNotification('Agregado a favoritos');
+            }
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+
+            // Actualiza solo el botón pulsado (sin re-render)
+            const btn = document.querySelector(`.property-favorite[data-id="${propertyId}"]`);
+            if (btn) {
+                btn.classList.toggle('is-fav', added);
+                btn.setAttribute('aria-pressed', String(added));
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.toggle('fas', added);
+                    icon.classList.toggle('far', !added);
+                }
+            }
+        }
+
+        function viewProperty(propertyId) {
+            showNotification('Redirigiendo a la ficha de la propiedad...');
+            window.location.href = `propiedad.html?id=${propertyId}`;
+        }
+
+        function contactWhatsApp(propertyId) {
+            const property = propertiesData.find(p => String(p.id) === String(propertyId));
+            if (!property) return;
+
+            const message = `Hola, estoy interesado en la propiedad: ${property.title} - ${property.location}`;
+            const whatsappUrl = `https://wa.me/573001234567?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function shareProperty(propertyId) {
+            const property = propertiesData.find(p => String(p.id) === String(propertyId));
+            if (!property) return;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: property.title,
+                    text: `${property.title} - ${property.location}`,
+                    url: `propiedad.html?id=${propertyId}`
+                });
+            } else {
+                const url = `${window.location.origin}/propiedad.html?id=${propertyId}`;
+                navigator.clipboard.writeText(url);
+                showNotification('Enlace copiado al portapapeles');
+            }
+        }
+
+        // Utility functions
+        function showLoading() {
+            document.getElementById('loading').style.display = 'flex';
+            document.getElementById('propertiesGrid').style.opacity = '0.5';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('propertiesGrid').style.opacity = '1';
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+
+            if (type === 'error') {
+                notification.style.background = '#e53e3e';
+            }
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideInRight 0.3s ease reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function initAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            document.querySelectorAll('.stagger-animation').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        function initFilterListeners() {
+            // Auto-apply filters while typing
+            const filterInputs = document.querySelectorAll('.filter-input');
+            filterInputs.forEach(input => {
+                let timeout;
+                input.addEventListener('input', () => {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(applyFilters, 1000);
+                });
+            });
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' && currentPage > 1) {
+                    changePage(currentPage - 1);
+                } else if (e.key === 'ArrowRight') {
+                    const totalPages = Math.ceil(filteredProperties.length / itemsPerPage);
+                    if (currentPage < totalPages) {
+                        changePage(currentPage + 1);
+                    }
+                }
+            });
+        }
+
+        // Responsive: Close filters when clicking outside
+        document.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                const filtersGrid = document.getElementById('filtersGrid');
+                const toggleBtn = e.target.closest('.toggle-filters');
+                const filtersContainer = e.target.closest('.filters-container');
+
+                if (!toggleBtn && !filtersContainer && filtersGrid.classList.contains('show')) {
+                    filtersGrid.classList.remove('show');
+                }
+            }
+        });
+
+        // Initialize everything when DOM is ready
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initial render
+            renderProperties();
+            renderPagination();
+            initAnimations();
+            initFilterListeners();
+            initNavigation();
+        });
+
+        function initNavigation() {
+            const navToggle = document.getElementById('navToggle');
+            const navLinks = document.getElementById('navLinks');
+
+            navToggle.addEventListener('click', () => {
+                navToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+
+            // Cierra el menú al pulsar un enlace
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+
+        // Format price function - esta función debe existir
+        function formatPrice(price, transaction) {
+            if (window.Currency && window.Currency.format) {
+                return window.Currency.format(price);
+            } else {
+                // Fallback formatting
+                return new Intl.NumberFormat('es-CO', {
+                    style: 'currency',
+                    currency: 'COP',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(price);
+            }
+        }
+    </script>
+
+    <script>
+        // Actualiza el rótulo del rango de precios según la moneda seleccionada (EUR, USD, COP)
+        document.addEventListener('DOMContentLoaded', function () {
+            try {
+                var min = document.getElementById('minPrice');
+                if (!min) return;
+                var group = min.closest('.filter-group');
+                if (!group) return;
+                var label = group.querySelector('.filter-label');
+                if (!label) return;
+                var code = (window.Currency && Currency.code) ? Currency.code : 'COP';
+                label.textContent = 'Rango de Precio (' + code + ')';
+            } catch (e) { /* no-op */ }
+        });
+    </script>
+
+</body>
+
+</html>
