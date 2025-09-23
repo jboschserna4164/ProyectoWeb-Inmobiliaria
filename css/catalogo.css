@@ -1023,4 +1023,34 @@ nav .currency-menu .currency-toggle .chevron {
     nav .currency-menu .currency-toggle .chevron {
         color: white;
     }
+
+}
+
+/* --- FIX: que nada se salga del recuadro --- */
+.filters-container {
+    overflow: hidden;
+    /* evita que sobresalga el contenido */
+    max-width: 100%;
+}
+
+.filters-grid,
+.filter-group {
+    min-width: 0;
+    /* permite que los hijos se encojan dentro del grid */
+}
+
+.filter-input {
+    width: 100%;
+    /* fuerza que los controles se ajusten al ancho del contenedor */
+    max-width: 100%;
+}
+
+/* --- Mobile: Precio y Área en 1 columna y 2 filas (Min encima de Máx) --- */
+@media (max-width: 768px) {
+    .price-range {
+        grid-template-columns: 1fr;
+        /* de 2 columnas -> 1 columna */
+        gap: 12px;
+        /* separación vertical entre Min y Máx */
+    }
 }
